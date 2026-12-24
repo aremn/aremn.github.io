@@ -1,0 +1,56 @@
+@font-face { font-family: B612; font-weight: 400; font-display: swap; src: url(fonts/b612-400.woff2) format("woff2"); }
+@font-face { font-family: B612; font-weight: 700; font-display: swap; src: url(fonts/b612-700.woff2) format("woff2"); }
+
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#fff, #11171d);
+  --ink: light-dark(#18212a, #dfe5ea);
+  --quiet: light-dark(#5a6671, #97a4af);
+  --line: light-dark(#d3d9de, #2e3944);
+  --link: light-dark(#14548c, #86bdeb);
+  --pass: light-dark(#a9bccb, #40586b);
+  --fail: light-dark(#c63d12, #ff7f50);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  padding: clamp(1.5rem, 6vw, 5rem) clamp(1.25rem, 6vw, 6rem) 4rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.6 B612, Verdana, sans-serif;
+}
+main, header, footer { max-width: 54rem; }
+h1 { margin: 0 0 .75rem; font-size: clamp(1.75rem, 5vw, 2.5rem); line-height: 1.15; letter-spacing: -.02em; }
+h2 { margin: 4rem 0 0; padding-top: .75rem; border-top: 2px solid var(--ink); font-size: 1rem; }
+h3 { margin: 0; font-size: 1rem; }
+p { margin: 0; }
+p + p { margin-top: .75rem; }
+a { color: var(--link); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+
+.lead { max-width: 36rem; font-size: 1.125rem; }
+.links { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin-top: 1.25rem; }
+
+.row { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: .25rem 2rem; padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
+.row > :first-child { overflow-wrap: anywhere; }
+.when { color: var(--quiet); font-size: .875rem; line-height: 1.83; }
+
+figure { margin: 1.5rem 0 0; }
+figure svg { display: block; width: 100%; height: auto; }
+.pass { fill: var(--pass); }
+.fail { fill: var(--fail); }
+.runs { display: grid; gap: 1.25rem; }
+.runs p { margin-bottom: .5rem; font-size: .875rem; }
+figcaption { max-width: 40rem; margin-top: 1.25rem; }
+.key { display: inline-block; width: .7em; height: .7em; background: var(--fail); }
+.key.ok { background: var(--pass); }
+
+footer { margin-top: 4rem; color: var(--quiet); font-size: .875rem; }
+
+@media (max-width: 40rem) {
+  .row { grid-template-columns: 1fr; }
+  h2 { margin-top: 3rem; }
+}
